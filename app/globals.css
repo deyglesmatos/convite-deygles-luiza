@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fafbf8;
+  --paper-alt: #f3f6ef;
+  --white: #ffffff;
+  --ink: #353833;
+  --muted: #62685f;
+  --sage: #7d9b68;
+  --sage-dark: #60784f;
+  --sage-light: #dfe9d7;
+  --line: rgba(125, 155, 104, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+::selection {
+  background: var(--sage-light);
+  color: var(--ink);
+}
+
+.site-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.paper-glow {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(125, 155, 104, 0.07), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(125, 155, 104, 0.07), transparent 30%),
+    var(--paper);
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 2rem;
+  box-shadow: 0 14px 40px rgba(70, 82, 64, 0.045);
+}
+
+.button-outline,
+.button-solid {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.9rem 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button-outline {
+  border: 1px solid var(--sage);
+  color: var(--sage-dark);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.button-solid {
+  border: 1px solid var(--sage);
+  color: white;
+  background: var(--sage);
+}
+
+.button-outline:hover,
+.button-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(96, 120, 79, 0.14);
+}
+
+.button-outline:hover {
+  color: white;
+  background: var(--sage);
+}
+
+.button-solid:hover {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.button-outline:active,
+.button-solid:active {
+  transform: scale(0.98);
+}
+
+.button-outline:focus-visible,
+.button-solid:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(125, 155, 104, 0.3);
+  outline-offset: 4px;
+}
+
+/* Entrada delicada e segura da primeira tela. */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-fade-up 680ms ease-out forwards;
+}
+
+.hero-delay-1 { animation-delay: 60ms; }
+.hero-delay-2 { animation-delay: 150ms; }
+.hero-delay-3 { animation-delay: 250ms; }
+.hero-delay-4 { animation-delay: 360ms; }
+.hero-delay-5 { animation-delay: 470ms; }
+.hero-delay-6 { animation-delay: 580ms; }
+.hero-delay-7 { animation-delay: 700ms; }
+
+@keyframes hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-cue {
+  animation: soft-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes soft-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Menu mobile funcional sem JavaScript, com transição CSS. */
+.mobile-menu-panel {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+details[open] .mobile-menu-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Entrada ao rolar apenas onde o navegador suporta. Sem suporte, tudo fica visível. */
+@supports (animation-timeline: view()) {
+  main > section:not(#inicio),
+  main > footer {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 24%;
+  }
+
+  @keyframes section-reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .site-shell {
+    width: min(1120px, calc(100% - 4rem));
+  }
+
+  .button-outline,
+  .button-solid {
+    padding-inline: 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-animate,
+  main > section,
+  main > footer {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
