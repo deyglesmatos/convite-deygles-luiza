@@ -1,13 +1,7 @@
-import { CalendarDays, Clock3, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 const mapsUrl =
   "https://www.google.com/maps/dir/?api=1&destination=-22.26438262672624,-42.63127870284345";
-
-const details = [
-  { icon: CalendarDays, title: "Data", text: "01 de novembro de 2026" },
-  { icon: Clock3, title: "Horário", text: "14h30" },
-  { icon: MapPin, title: "Localização", text: "Campo do Coelho - NF" },
-];
 
 export default function Location() {
   return (
@@ -29,26 +23,21 @@ export default function Location() {
           dia tão especial.
         </p>
 
-        <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:mt-12 md:grid-cols-3">
-          {details.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="card px-6 py-8 sm:py-9">
-              <Icon
-                className="mx-auto text-[var(--sage)]"
-                size={28}
-                strokeWidth={1.4}
-                aria-hidden="true"
-              />
+        <article className="card mx-auto mt-10 max-w-2xl px-6 py-8 sm:mt-12 sm:py-9">
+          <MapPin
+            className="mx-auto text-[var(--sage)]"
+            size={28}
+            strokeWidth={1.4}
+          />
 
-              <h3 className="mt-4 font-serif text-3xl font-light sm:text-4xl">
-                {title}
-              </h3>
+          <h3 className="mt-4 font-serif text-3xl font-light sm:text-4xl">
+            Localização
+          </h3>
 
-              <p className="mt-2 text-sm leading-6 text-[#666c63] sm:text-base">
-                {text}
-              </p>
-            </article>
-          ))}
-        </div>
+          <p className="mt-2 text-sm leading-6 text-[#666c63] sm:text-base">
+            Campo do Coelho - NF
+          </p>
+        </article>
 
         <div className="card mx-auto mt-10 max-w-5xl overflow-hidden p-2 sm:mt-12">
           <iframe
@@ -67,7 +56,7 @@ export default function Location() {
           rel="noopener noreferrer"
           className="button-outline mt-8 sm:mt-9"
         >
-          <MapPin size={17} strokeWidth={1.4} aria-hidden="true" />
+          <MapPin size={17} strokeWidth={1.4} />
           Como chegar
         </a>
       </div>

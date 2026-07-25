@@ -12,7 +12,7 @@ export default function Wishlist() {
       <div className="site-shell">
         <article className="card mx-auto max-w-3xl px-6 py-12 sm:px-10 sm:py-14">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[var(--sage-light)] text-[var(--sage-dark)]">
-            <Gift size={28} strokeWidth={1.4} aria-hidden="true" />
+            <Gift size={28} strokeWidth={1.4} />
           </div>
 
           <p className="mt-7 text-[11px] uppercase tracking-[0.38em] text-[var(--sage-dark)] sm:tracking-[0.42em]">
@@ -36,6 +36,12 @@ export default function Wishlist() {
           >
             Abrir lista de desejos
           </a>
+
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-base">
+            Pedimos que os presentes sejam embalados de forma que não seja
+            possível identificar o que há dentro. Assim, poderemos fazer um
+            divertido jogo de adivinhação! Contamos com vocês!
+          </p>
         </article>
       </div>
     </section>
