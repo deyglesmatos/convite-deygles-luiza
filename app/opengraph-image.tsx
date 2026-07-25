@@ -1,7 +1,12 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Chá de Casa Nova | Deygles & Luiza";
-export const size = { width: 1200, height: 630 };
+export const alt = "Chá de Casa Nova de Deygles e Luiza";
+
+export const size = {
+  width: 1200,
+  height: 630,
+};
+
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
@@ -15,9 +20,9 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "center",
           background:
-            "radial-gradient(circle at 12% 18%, rgba(125,155,104,.16), transparent 30%), radial-gradient(circle at 88% 82%, rgba(125,155,104,.14), transparent 32%), #fafbf8",
+            "linear-gradient(135deg, #fafbf8 0%, #f2f6ee 50%, #e8f0e2 100%)",
           color: "#353833",
-          padding: "54px",
+          padding: "48px",
         }}
       >
         <div
@@ -28,17 +33,21 @@ export default function OpenGraphImage() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            border: "2px solid rgba(125,155,104,.34)",
-            borderRadius: "38px",
+            border: "2px solid rgba(125, 155, 104, 0.35)",
+            borderRadius: "36px",
+            background: "rgba(255, 255, 255, 0.78)",
+            padding: "58px",
             textAlign: "center",
           }}
         >
           <div
             style={{
-              fontSize: 24,
-              letterSpacing: 8,
+              display: "flex",
+              fontSize: "28px",
               textTransform: "uppercase",
+              letterSpacing: "12px",
               color: "#60784f",
+              marginBottom: "32px",
             }}
           >
             Chá de Casa Nova
@@ -46,50 +55,89 @@ export default function OpenGraphImage() {
 
           <div
             style={{
-              marginTop: 24,
-              fontFamily: "serif",
-              fontSize: 94,
-              lineHeight: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              lineHeight: 0.9,
             }}
           >
-            Deygles <span style={{ color: "#7d9b68" }}>&</span> Luiza
+            <div
+              style={{
+                display: "flex",
+                fontSize: "112px",
+                fontFamily: "Georgia",
+                fontWeight: 400,
+              }}
+            >
+              Deygles
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                fontSize: "56px",
+                fontFamily: "Georgia",
+                fontStyle: "italic",
+                color: "#7d9b68",
+                margin: "14px 0",
+              }}
+            >
+              &
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                fontSize: "112px",
+                fontFamily: "Georgia",
+                fontWeight: 400,
+              }}
+            >
+              Luiza
+            </div>
           </div>
 
           <div
             style={{
-              width: 270,
-              height: 2,
-              marginTop: 34,
-              background: "rgba(125,155,104,.38)",
+              width: "420px",
+              height: "2px",
+              display: "flex",
+              background: "rgba(125, 155, 104, 0.35)",
+              margin: "38px 0 28px",
             }}
           />
 
           <div
             style={{
-              marginTop: 30,
               display: "flex",
-              gap: 28,
-              fontSize: 28,
-              color: "#62685f",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "20px",
+              fontSize: "29px",
+              color: "#555c52",
             }}
           >
             <span>01 de novembro de 2026</span>
-            <span>•</span>
+            <span style={{ color: "#7d9b68" }}>•</span>
             <span>14h30</span>
           </div>
 
           <div
             style={{
-              marginTop: 20,
-              fontSize: 22,
-              color: "#60784f",
+              display: "flex",
+              marginTop: "26px",
+              fontSize: "22px",
+              color: "#62685f",
             }}
           >
-            Campo do Coelho — Nova Friburgo
+            Esperamos você para celebrar conosco.
           </div>
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+    }
   );
 }
