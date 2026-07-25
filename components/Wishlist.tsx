@@ -39,7 +39,7 @@ export default function Wishlist() {
 
           <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-base">
             Pedimos que os presentes sejam embalados de forma que não seja
-            possível identificar o que há dentro. Assim, poderemos fazer um
+            possível identificar o que tem dentro. Assim, poderemos fazer um
             divertido jogo de adivinhação! Contamos com vocês!
           </p>
         </article>
