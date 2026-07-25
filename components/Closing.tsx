@@ -2,7 +2,7 @@ import { Heart } from "lucide-react";
 
 export default function Closing() {
   return (
-    <footer className="paper-glow bg-[var(--paper-alt)] px-4 py-24 text-center sm:px-5 sm:py-28">
+    <footer className="paper-glow bg-[var(--paper-alt)] px-4 pb-20 pt-10 text-center sm:px-5 sm:pb-24 sm:pt-12">
       <div className="site-shell">
         <Heart
           className="mx-auto text-[var(--sage)]"
